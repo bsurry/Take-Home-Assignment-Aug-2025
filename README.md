@@ -11,8 +11,9 @@
 - Please complete this task within the week and provide a link to a GitHub repository. It's not recommended to spend more than 2 hours on this task.
 - Feel free to reach out with any questions or clarifications you may need during this assessment.
 
-## First Pass/Investigation of the website manually:
+## Initial Investigation:
 
+# First Thoughts
 Here are the things I discovered/decided while working through the website manually before deciding what to test for this demo project:
 
 - navigation - nav menu does essentially nothing so I won't be doing anything with that
@@ -22,7 +23,6 @@ Here are the things I discovered/decided while working through the website manua
 
 
 # A note on UI:
-
 while the cart total stuff works mostly works, I would consider the following things to be UI/usability bugs:
 - the red banner for out of stock is unclear what it means, I had to play around in the DOM to know
 - in the DOM there is a note about removing an item that is OOS to continue to checkout on the checkout button, but the user doesnt see this, no error on trying to click it or hover over text
@@ -32,7 +32,6 @@ while the cart total stuff works mostly works, I would consider the following th
 
 
 # Additional Findings (bugs):
-
 - the +arrow / -arrow quantity button allows you to go below 0 items to include negative number of items which then creates negative value prices which is a bug, this is not included in my testing in playwright but it would be if I had more time
 - price doesn't change if you remove an item from the cart, you need to + or - an item or type a quantity to get the right price again, will cover this bug this in playwright
 
@@ -43,7 +42,7 @@ For this time-boxed project I decided to focus on a few targetted tests about th
 ## Notes about structure/set up of tests
 1. I used page object functions to improve readability and reusability of the code
 2. I used a fixture file to instantiate the page object so each test doesnt need to do this (cartPage is available to each test as the fixture is passed in)
-3. I used a tag for @bug on the test we expect to fail so you could use --grep @bug to run just this or --grep-invert @bug to skip this one
+3. I used a tag for @bug on the test we expect to fail so you could use `--grep @bug` to run just this or `--grep-invert @bug` to skip this one
 4. I am forcing playwright to always generate a trace bc this is all a local dev exercise. I would do traces only on retry for CI
 5. I didnt create any custom scripts to run, just run `npx playwright test` in terminal to run
 6. I left the default of using all three default browsers
@@ -58,7 +57,7 @@ For this time-boxed project I decided to focus on a few targetted tests about th
 
 
 ## Time spent
-Hands on keyboard coding time: right about 2 hours but I probably had an extra 1.5 hr btw the manual investiation + documentation
+Hands on keyboard coding time: right about 2 hours but I probably had an extra 1.5 hr btw the manual investigation + documentation
 
 ## Short discussion on performance testing
 I would focus on:
